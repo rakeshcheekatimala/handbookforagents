@@ -1,0 +1,17 @@
+{
+  "name": "handbook-for-agents",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node qa/check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "@primer/primitives": "11.10.1",
+    "axe-core": "4.14.1",
+    "lucide-static": "1.96.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}
