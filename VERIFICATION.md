@@ -26,6 +26,8 @@ The replay suite covers predicting, stepping forward and backward, resetting, co
 
 The first macOS WebKit desktop pass failed while the screen was locked. A blank page reproduced displaced mouse events. A Firefox probe also navigated away during history restoration. The browser test now waits for the restored Apply content. No failed requests are filtered out. The final clean runs used normal desktop pointer input on both platforms.
 
+The first hosted CI run used ubuntu-latest, which selected Ubuntu 26.04. WebKit resolved the first lesson link but timed out waiting for a stable pointer target. The workflow now uses the Playwright 1.66.1 Ubuntu 24.04 image verified locally. Browser targets, assertions and timeouts are unchanged.
+
 ## Performance
 
 A direct local Chromium run of the new route at 1376 × 844 and 390 × 844 covered the split/atomic comparison, two separate purchases and the lost reply. Largest contentful paint was 44 and 32 ms respectively. Cumulative layout shift was below 0.0002 in both. The step button held its vertical position and no long tasks of at least 50 ms were observed. The experiment JavaScript loads separately from the opening practice.
