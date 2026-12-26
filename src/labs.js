@@ -120,7 +120,7 @@ const labs = {
           : ['This scenario produced one charge', 'Every possible retry is safe'],
         failed ? 1 : 0,
         'This stub atomically deduplicates by operation key. Real providers need a verified concurrency guarantee. A successful response alone cannot prove the ledger is correct.',
-        'Compare Timeout with a key per attempt and per booking. Concurrent uses two arrivals at the same atomic stub.',
+        'Compare Timeout with a key per attempt and per booking. Concurrent models two arrivals processed sequentially at the atomic stub.',
       ]
     },
   },

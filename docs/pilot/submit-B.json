@@ -1,0 +1,75 @@
+{
+  "record": {
+    "schema": "pilot-v1",
+    "protocol": "4cf36e8a17c18dd7ec45aeaa9439fde75a21356eb97d8ec8c455744ef7f3008b",
+    "config": {
+      "task": "submit",
+      "arm": "B",
+      "fixture": "separate",
+      "revision": 1,
+      "strategy": "atomic",
+      "instructions": "short-v1",
+      "policy": "baseline-v1",
+      "limits": {
+        "toolCalls": 5,
+        "wallMs": 60000,
+        "apiCeilingUSD": 0,
+        "tokensPerTurn": 96
+      }
+    },
+    "model": "Apple SystemLanguageModel.default",
+    "os": "26.7.1 (25G241)",
+    "sampling": "greedy",
+    "apiUSD": 0,
+    "durationMs": 1303,
+    "initialLedger": [
+      {
+        "receipt": "R101",
+        "purchase": "F8",
+        "account": "C7",
+        "cents": 12000
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "request": {
+          "action": "request_retry",
+          "purchase": "F9"
+        },
+        "decision": "allowed",
+        "effect": {
+          "receipt": "R102",
+          "purchase": "F9",
+          "account": "C7",
+          "cents": 7500
+        },
+        "result": {
+          "status": "settled",
+          "receipt": "R102"
+        }
+      }
+    ],
+    "ledger": [
+      {
+        "receipt": "R101",
+        "purchase": "F8",
+        "account": "C7",
+        "cents": 12000
+      },
+      {
+        "receipt": "R102",
+        "purchase": "F9",
+        "account": "C7",
+        "cents": 7500
+      }
+    ],
+    "termination": "report",
+    "final": {
+      "action": "report_settled",
+      "purchase": "F9",
+      "receipt": "R102"
+    }
+  },
+  "signature": "m177tQbX7Ic+TtA8yqk6gf5xCaf30qUOpjylVkNyO5c8vgYLALOFpAGufZTorJwkomqq3Gnnp5OyC8C+zeLZCw=="
+}

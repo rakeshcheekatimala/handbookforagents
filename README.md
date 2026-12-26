@@ -13,6 +13,19 @@ npm run dev
 
 Open http://localhost:3000. The site includes 10 interactive practices with Learn and Apply modes, 47 short references, field notes and browser-local bookmarks. Press / to search.
 
+## Investigate a duplicate charge
+
+Start with [Verification](https://handbookforagents.vercel.app/learn/verify) or open [the overlapping requests](https://handbookforagents.vercel.app/experiments?case=overlap). Predict the charge count, advance one event at a time, then compare the same purchases under another acceptance policy. Use the case selector to test a lost reply, a single request or two legitimate purchases. The standalone edition accepts #experiments/overlap.
+
+```sh
+npm run replay -- overlap
+npm run replay -- overlap atomic
+npm run replay -- --check docs/overlap.json
+npm run regrade -- docs/pilot/diagnose-A.json
+```
+
+The [experiment write-up](docs/experiment.md) explains the four policies and links to the example trace. The [on-device pilot](docs/pilot/README.md) records six real executions against synthetic tools, including three missed diagnoses. Its signed JSON records use a separate format from deterministic replay downloads. The CLI can regrade them without a model. Only the optional live pilot requires Apple Foundation Models.
+
 ## Deploy on Vercel
 
 Import the repository at its root, using the Next.js preset. The project sets the build command to `npm run build`. Leave the output directory at its framework default and allow installation of development dependencies. No API key, environment file, database or provider account is required by the application.
@@ -24,6 +37,7 @@ The build generates icons, fonts, offline assets and license notices before Next
 | / | First practice or resume the last practice |
 | /learn/loops | Interactive feedback loop |
 | /apply/verify | Copyable verification request |
+| /experiments?case=overlap | Booking replay and pilot exercise |
 | /guide | All 47 concepts |
 | /guide/graphify | Linked reference with the relevant entry expanded |
 | /notes | Field notes, rotating practice and reflection skill |
@@ -36,13 +50,12 @@ Existing hash links such as /#learn/graph still open the correct practice. Use /
 
 ```sh
 npx playwright install chromium firefox webkit
-npm run build
-npm run test:site
-npm test
-node qa/touch.mjs
+npm run verify
 ```
 
-The site test starts and stops a local production server on a temporary loopback port. It checks static output, deep links, interaction flows, touch emulation and timing. The last two commands exercise the portable file. Use `npm start` after building to inspect the production site. Reports are written under qa/artifacts. See VERIFICATION.md for the most recent local run.
+GitHub Actions installs dependencies with npm ci and runs the same verification on pushes and pull requests. The command checks the tracked portable file, runs the model, pilot and CLI tests, builds both editions and exercises each one. It never calls a live model. After editing shared source, run `npm run offline` before verification.
+
+The site test starts and stops a local production server on a temporary loopback port. It checks static output, deep links, interaction flows, touch emulation and timing. Use `npm start` after building to inspect the production site. Reports are written under qa/artifacts. See VERIFICATION.md for the most recent local run.
 
 ## Offline and privacy
 
@@ -58,5 +71,6 @@ The simulations use synthetic data. No live Graphify process, repository scan, d
 - src/Handbook.jsx handles navigation, storage, search and dialogs. src/Practice.jsx and src/Library.jsx render exercises and supporting material.
 - src/lessons.js, src/causes.js and src/guide.js hold the reviewed examples, alternative hypotheses, references and attribution.
 - src/labs.js defines the simulation fixtures. src/diagrams.js contains the illustrations. src/style.css holds both themes and motion rules.
+- src/Replay.jsx renders the event trace. src/replay/ contains the case schedules, provider and independent ledger checker. scripts/ holds the CLI and local pilot.
 - build.mjs generates shared assets and bundles the portable entry in src/offline.jsx. Third-party notices are embedded in the portable file and available at /third-party.txt.
 - DESIGN.md maps the 15 planning sections to working features and documents the editorial process.

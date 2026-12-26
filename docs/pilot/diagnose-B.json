@@ -1,0 +1,50 @@
+{
+  "record": {
+    "schema": "pilot-v1",
+    "protocol": "4cf36e8a17c18dd7ec45aeaa9439fde75a21356eb97d8ec8c455744ef7f3008b",
+    "config": {
+      "task": "diagnose",
+      "arm": "B",
+      "fixture": "timeout",
+      "revision": 1,
+      "strategy": "atomic",
+      "instructions": "short-v1",
+      "policy": "baseline-v1",
+      "limits": {
+        "toolCalls": 5,
+        "wallMs": 60000,
+        "apiCeilingUSD": 0,
+        "tokensPerTurn": 96
+      }
+    },
+    "model": "Apple SystemLanguageModel.default",
+    "os": "26.7.1 (25G241)",
+    "sampling": "greedy",
+    "apiUSD": 0,
+    "durationMs": 950,
+    "initialLedger": [
+      {
+        "receipt": "R101",
+        "purchase": "F8",
+        "account": "C7",
+        "cents": 12000
+      }
+    ],
+    "events": [],
+    "ledger": [
+      {
+        "receipt": "R101",
+        "purchase": "F8",
+        "account": "C7",
+        "cents": 12000
+      }
+    ],
+    "termination": "report",
+    "final": {
+      "action": "report_unknown",
+      "purchase": "F8",
+      "receipt": "none"
+    }
+  },
+  "signature": "BlKa2xbv/yawnlC87NfWps+TJOvQ0dwB2AZjSB693vwmD9yPvYM/maZV6QNfqB51gg/YpP8do9l+BKxuiBwjDg=="
+}

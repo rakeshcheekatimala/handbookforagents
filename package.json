@@ -7,7 +7,13 @@
     "dev": "node build.mjs && next dev",
     "start": "next start",
     "offline": "node build.mjs",
-    "test:site": "node qa/site.mjs"
+    "test:site": "node qa/site.mjs",
+    "replay": "node scripts/replay.mjs",
+    "test:model": "node --test qa/*.test.mjs",
+    "regrade": "node scripts/regrade.mjs",
+    "pilot": "node scripts/pilot/run.mjs",
+    "ledger": "node scripts/ledger.mjs",
+    "verify": "node build.mjs --check && npm run test:model && npm run build && npm test && node qa/touch.mjs && node qa/replay.mjs && npm run test:site"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "6.0.0",

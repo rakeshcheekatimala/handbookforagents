@@ -39,7 +39,8 @@ try {
     })
   })
   const id = readFileSync('.next/BUILD_ID', 'utf8')
-  assert.equal(new Set(pagePaths).size, 71)
+  assert.equal(new Set(pagePaths).size, 72)
+  assert(pagePaths.includes('experiments'))
   for (const path of pagePaths) {
     const res = await fetch(origin + '/' + path)
     const html = await res.text()
@@ -74,9 +75,9 @@ try {
   } finally {
     await browser.close()
   }
-  console.log('Verified 71 prerendered pages, 3 unknown paths, legacy links, refresh and resume.')
+  console.log('Verified 72 prerendered pages, 3 unknown paths, legacy links, refresh and resume.')
   mkdirSync('qa/artifacts', { recursive: true })
-  for (const name of ['check', 'touch', 'measure']) await run(name)
+  for (const name of ['check', 'touch', 'replay', 'measure']) await run(name)
   assert.equal(id, readFileSync('.next/BUILD_ID', 'utf8'))
   writeFileSync('qa/artifacts/site.json', JSON.stringify({ id, paths: pagePaths.length }))
 } finally {

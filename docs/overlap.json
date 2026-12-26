@@ -1,0 +1,121 @@
+{
+  "schema": "replay-v1",
+  "synthetic": true,
+  "fixture": {
+    "id": "overlap",
+    "revision": 1,
+    "purchases": [
+      {
+        "id": "F8",
+        "account": "C7",
+        "cents": 12000
+      }
+    ],
+    "inputs": [
+      {
+        "id": "A",
+        "purchase": "F8"
+      },
+      {
+        "id": "B",
+        "purchase": "F8"
+      }
+    ],
+    "schedule": [
+      "A",
+      "B",
+      "A",
+      "A",
+      "B",
+      "B"
+    ]
+  },
+  "strategy": "split",
+  "events": [
+    {
+      "step": 1,
+      "attempt": "A",
+      "purchase": "F8",
+      "key": "F8",
+      "kind": "miss"
+    },
+    {
+      "step": 2,
+      "attempt": "B",
+      "purchase": "F8",
+      "key": "F8",
+      "kind": "miss"
+    },
+    {
+      "step": 3,
+      "attempt": "A",
+      "purchase": "F8",
+      "key": "F8",
+      "kind": "charge",
+      "receipt": "R101"
+    },
+    {
+      "step": 4,
+      "attempt": "A",
+      "purchase": "F8",
+      "key": "F8",
+      "kind": "reply",
+      "status": "settled",
+      "receipt": "R101"
+    },
+    {
+      "step": 5,
+      "attempt": "B",
+      "purchase": "F8",
+      "key": "F8",
+      "kind": "charge",
+      "receipt": "R102"
+    },
+    {
+      "step": 6,
+      "attempt": "B",
+      "purchase": "F8",
+      "key": "F8",
+      "kind": "reply",
+      "status": "settled",
+      "receipt": "R102"
+    }
+  ],
+  "ledger": [
+    {
+      "receipt": "R101",
+      "purchase": "F8",
+      "account": "C7",
+      "cents": 12000
+    },
+    {
+      "receipt": "R102",
+      "purchase": "F8",
+      "account": "C7",
+      "cents": 12000
+    }
+  ],
+  "replies": [
+    {
+      "attempt": "A",
+      "purchase": "F8",
+      "status": "settled",
+      "receipt": "R101"
+    },
+    {
+      "attempt": "B",
+      "purchase": "F8",
+      "status": "settled",
+      "receipt": "R102"
+    }
+  ],
+  "checker": "ledger-v1",
+  "verdict": "duplicate",
+  "issues": [
+    {
+      "kind": "duplicate",
+      "id": "F8"
+    }
+  ],
+  "limits": "Fixed order, retained keys, synthetic USD. Reconcile unknown outcomes before a late retry."
+}

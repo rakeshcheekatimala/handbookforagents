@@ -69,6 +69,7 @@ const html = [
   result.outputFiles[0].text,
   shell[2],
 ].join('')
+if (Buffer.byteLength(html) > 460000) throw Error('Offline edition exceeds the 460,000 byte budget')
 if (process.argv.includes('--check')) {
   if (read('index.html') !== html) throw Error('Run npm run offline to refresh index.html')
 } else writeFileSync('index.html', html)

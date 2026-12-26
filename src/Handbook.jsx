@@ -29,7 +29,7 @@ function today() {
     Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) % lessons.length
   ]
 }
-export function Handbook({ path, navigate, offline = false }) {
+export function Handbook({ path, navigate, Replay, offline = false }) {
   const [prefs, setPrefs] = useState(blank)
   const [ready, setReady] = useState(false)
   const [canStore, setStore] = useState(true)
@@ -41,7 +41,7 @@ export function Handbook({ path, navigate, offline = false }) {
   const sessions = useRef({})
   const main = useRef()
   const page = parsePage(path)
-  const lesson = page.lesson || findLesson(prefs.last)
+  const lesson = page.lesson || findLesson(page.section === 'experiments' ? 'verify' : prefs.last)
   const mode = page.section === 'apply' ? 'apply' : 'learn'
   const inLesson = ['apply', 'learn'].includes(page.section)
   const update = (changes) => setPrefs((p) => ({ ...p, ...changes }))
@@ -178,6 +178,8 @@ export function Handbook({ path, navigate, offline = false }) {
         <main ref={main} id="content" tabIndex={-1}>
           {inLesson ? (
             <Practice key={lesson.id} sessions={sessions} />
+          ) : page.section === 'experiments' ? (
+            <Replay key={page.key} />
           ) : page.section === 'guide' ? (
             <Reference key={path} />
           ) : page.section === 'notes' ? (

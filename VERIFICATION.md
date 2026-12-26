@@ -1,54 +1,37 @@
-# Next.js pre-push checks
+# Release checks · Booking replay
 
-**Local production candidate passed** on 26 December 2026. Vercel has not been deployed or tested.
+## Candidate
 
-| Candidate | Value |
+Tested on 26 December 2026 from base fcdd97a. The release adds one static route. Its browser and CLI implementations use the same synthetic provider. The tracked standalone file is 443,159 bytes, 165,235 bytes gzipped. Its SHA-256 is `02a2680400c6d680e4ff37ef55e166b201236e2a970cd046477440c584593d0a`. The build enforces a 460,000-byte limit. A deliberately stale copy in a disposable directory failed the verification command as intended.
+
+The repository homepage is [Handbook for Agents](https://handbookforagents.vercel.app). Before the update, the Vercel commit status for fcdd97a was successful. Its public verification page returned 200 and its portable file matched the baseline SHA-256. The following suite runs against clean local checkouts. A production deployment is a separate check.
+
+## Automated coverage
+
+Both clean runs passed with zero skipped tests or retries. The tested source tree was `d64b74f9e1abbf99ec59bee7746645cd93c9e537` before writing this report. The Mac used Node 24.21.0 and the Playwright Linux container used Node 26.15.1. The two build IDs were `HjOa7k4gOtXO1yYJONuCU` and `Z_s24n-BA7diompfvlhEf`. The offline output matched across platforms. Both npm installs reported zero known vulnerabilities and a warning about the existing esbuild postinstall script. No dependencies changed.
+
+Run `npm ci`, install the three Playwright browsers, then run `npm run verify`. GitHub Actions repeats this on pushes and pull requests with read-only repository permissions. The suite runs deterministic regrading and scripted controls only. Live inference is separate.
+
+| Check | Result per environment |
 | --- | --- |
-| Base revision | 83e2593, plus local changes |
-| Runtime | Node 24.21.0, Next.js 16.5.3, React 19.3.1 |
-| Local production build ID | mrPw20mLvEP48iPxwie1V |
-| Standalone SHA-256 | e1da1cc1de730b0355aa43e5b7fc058493ea1b979b6a628b370f28f3b9f1c6e7 |
-| Standalone size | 419,862 bytes, 157,895 bytes with gzip |
+| Model, CLI and pilot | 14 Node tests including all 16 case and policy combinations, hand-built ledger defects, invalid inputs and all six signed observations |
+| Production Next.js | 72 prerendered handbook routes, three expected 404s, legacy links, refresh and resume |
+| Practice inventory | 10 practices, 47 references, 65 simulator configurations |
+| Each edition | All 10 practices and 16 additional replay runs in Chromium, Firefox and WebKit |
+| Touch per edition | 65 practice configurations and the split and atomic replays at 390 × 844 in Chromium and WebKit |
+| Accessibility and layout per edition | 17 existing and three new automated axe scans in Chromium, no violations. Practice overflow checks across 11 widths and replay checks across 13 widths from 320 through 1920 CSS pixels |
+| Downloads per edition | 51 existing downloads and 30 replay exports across the three browsers. JSON and Markdown checked against the common model |
 
-## Coverage
+The replay suite covers predicting, stepping forward and backward, resetting, comparing the same schedule, testing a second purchase and looking up the original receipt. It checks keyboard controls, reduced motion, touch stability, light and dark modes, private note exclusion, bookmarks, query and hash navigation, invalid case fallback and returning to Apply.
 
-The production build ran with npm run build. A second clean copy with no generated assets passed npm ci, node build.mjs --check and npm run build. The audit reported zero known vulnerabilities.
+The first macOS WebKit desktop pass failed while the screen was locked. A blank page reproduced displaced mouse events. A Firefox probe also navigated away during history restoration. The browser test now waits for the restored Apply content. No failed requests are filtered out. The final clean runs used normal desktop pointer input on both platforms.
 
-The npm run test:site command served the production build on loopback. It confirmed all 71 page responses contained prerendered content and the build ID. Three unknown routes returned 404. Refresh, resume and legacy practice and reference hash links passed.
+## Performance
 
-The Next.js site and the standalone edition each passed the following checks. The standalone suite used npm test and node qa/touch.mjs in the clean copy.
+A direct local Chromium run of the new route at 1376 × 844 and 390 × 844 covered the split/atomic comparison, two separate purchases and the lost reply. Largest contentful paint was 44 and 32 ms respectively. Cumulative layout shift was below 0.0002 in both. The step button held its vertical position and no long tasks of at least 50 ms were observed. The experiment JavaScript loads separately from the opening practice.
 
-| Check per edition | Result |
-| --- | --- |
-| Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2 | All ten practices on each engine |
-| Numeric and scenario fixtures | 65 simulator configurations |
-| Touch emulation at 390 × 844 | 65 configurations each in Chromium and WebKit |
-| Overflow probes in Chromium | Ten lessons at 11 widths from 320 to 1920 CSS pixels |
-| Automated axe scans | 17 Chromium states, zero reported violations |
-| Downloads | 51 across the three engines, including byte-identical offline exports |
-
-Browser checks covered incorrect answers, retries, comparison cases, alternative causes in Five Whys, independent transfer, private drafts, Learn and Apply navigation, source references, search, history, bookmarks, notes, ratings, theme persistence, blocked storage, copy fallback, prompt and skill files, font export, print layout, reset and interrupted animation. No skipped runs or test retries on the final candidate.
-
-A Chromium screenshot comparison of the initial viewport against revision 83e2593 found zero changed pixels at 390 × 844 and 105 changed pixels out of 1,161,344 at 1376 × 844. This compares the opening practice at rest.
-
-## Performance sample
-
-Three fresh Chromium pages per width used the production server on the same machine with motion enabled. The sample covers startup and the first greeting, including the transition into the result.
-
-| Observation | 1376 × 844 | 390 × 844 |
-| --- | --- | --- |
-| Largest contentful paint, median and range | 36 ms (36–40) | 32 ms (32–36) |
-| Maximum cumulative layout shift | 0.000825 | 0.000034 |
-| 95th percentile frame interval across runs | 17.5–17.6 ms | 17.6 ms |
-| Longest interval observed | 17.7 ms | 30.2 ms |
-| Long tasks of at least 50 ms | 0 | 0 |
-| Third-party HTTP requests | 0 | 0 |
-| Initial transfer reported by browser | 214,296 bytes | 214,296 bytes |
-
-The shared React runtime increased the portable file size from 207,720 bytes. The website does not load that portable copy during ordinary navigation. Local timings cannot predict deployment latency or every device's frame pacing. Some intervals exceeded a single 60 Hz frame.
+Three cold loads per width on macOS gave median opening-practice LCP of 40 ms at 1376 pixels and 32 ms at 390 pixels. The browser reported 218,695 transferred bytes compared with 214,296 at the baseline. No third-party requests or long tasks were recorded. The longest frame gap was 35.1 ms. The Linux opening-practice sample had a maximum layout shift of 0.00499. Local measurements cannot guarantee frame pacing in the field.
 
 ## Limits
 
-No physical phones, manual screen-reader sessions, live external agents, payments, human learning trials, hosted Vercel environment or field INP data were tested. The normal clipboard path used a test double and the fallback used a browser selection and copy event. Source keys were checked locally. Availability of external sites was outside the release checks. Browser-local data stays separate across origins.
-
-The workspace contains the uncommitted implementation. Local reports are under qa/artifacts. See README.md for reproduction commands.
+These are local lab measurements and emulated touch tests. Physical phones, manual screen readers, field INP, the time for an unfamiliar reviewer to reproduce the case and real payment providers remain untested. The [agent pilot](docs/pilot/README.md) used one on-device model and synthetic data. All three diagnosis trials missed the required evidence. The test suite checks that these failures remain visible. Six trials cannot establish comparative effectiveness or financial return.

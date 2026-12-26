@@ -36,6 +36,12 @@ Apply mode offers the task, limits, a verification procedure, when to simplify, 
 - 2026-12-26 · Preserve offline use. Keep structured source files and assemble one HTML file using Node. The Vercel deployment uses Next.js with static generation. React components are shared with the offline bundle to prevent divergence.
 - 2026-12-26 · Rotate existing practices by local calendar day. New field notes require evidence, attribution and review. No automatic session ingestion.
 
+## Booking replay
+
+Verification introduces key reuse at an atomic provider. Its follow-up opens a separate experiment, keeping the existing path and progress count. A reader chooses the final charge count, steps through a fixed order and inspects the first differing effect of a second policy. The illustrations and progress bar derive from event indices. Advancing does not wait for motion or a timer. The live text and trace carry the same information without the drawing. The acceptance rule, case and current turn are available without scrolling back through prior answers.
+
+The Next.js site loads the replay component on demand. The offline edition includes it in the same portable file with a 460,000-byte build limit. The default path first tests whether a stale read permits a duplicate, then whether the same customer can pay twice for different purchases. Only the lost-reply case asks the reader to resolve the pilot’s missed diagnosis. This keeps each question tied to a specific decision. Only an editorial summary ships in the interface. Source records, grading and model execution stay outside the web build. The new case does not earn a second completion for Verification.
+
 ## Content maintenance
 
 The sources table in src/lessons.js links to original published material. Treat original sources as read-only. Link to the exact artifact, record scope and date for new evidence, and keep private input outside this public build. The content in src/guide.js and src/lessons.js provides linked summaries and cases. The conventions here serve as the maintenance schema.

@@ -64,6 +64,23 @@ export function Practice({ sessions }) {
       </div>
       <p className="lead">{l.lead}</p>
       {mode === 'learn' && <Experiment s={state} patch={patch} />}
+      {l.id === 'verify' && (
+        <div className="start">
+          <span>
+            <Icon name="git-branch" size={18} />
+          </span>
+          <div>
+            <h2>What if both requests read first?</h2>
+            <p>
+              This practice handles requests one at a time. It assumes the provider checks and writes in
+              one indivisible step.
+            </p>
+            <Link className="inline" to="experiments?case=overlap">
+              Replay the failure <Icon name="arrow-right" size={16} />
+            </Link>
+          </div>
+        </div>
+      )}
       <Prompt />
       {mode === 'apply' && (
         <section className="apply">

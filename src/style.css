@@ -1536,3 +1536,225 @@ dialog p {
 .cause h3 {
   margin-bottom: 6px;
 }
+
+/* Booking replay */
+.selectors,
+.lanes,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.selectors {
+  padding: 14px 20px 17px;
+  border-bottom: 1px solid var(--line);
+}
+.selectors label,
+.guess {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 520;
+  margin: 0;
+}
+.selectors select {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  font:
+    500 14px Geist,
+    system-ui,
+    sans-serif;
+  padding: 9px 8px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: var(--rad);
+  cursor: pointer;
+}
+.lanes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 0;
+  text-align: center;
+  max-width: 590px;
+  margin: 0 auto 17px;
+}
+.lanes svg {
+  width: 100%;
+  grid-column: 1/-1;
+  font: 600 30px var(--mono);
+  text-anchor: middle;
+}
+.lanes b,
+.lanes small {
+  display: block;
+}
+.lanes b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.lit b {
+  color: var(--accent);
+}
+.signal {
+  transition:
+    transform var(--speed),
+    opacity var(--speed);
+}
+.ticks {
+  display: flex;
+  gap: 5px;
+  margin: auto;
+  max-width: 590px;
+}
+.ticks i {
+  height: 4px;
+  background: var(--edge);
+  flex: 1;
+  border-radius: 3px;
+}
+.ticks .filled {
+  background: var(--orange);
+}
+.narration,
+.guess,
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.narration {
+  padding: 10px 20px;
+  min-height: 68px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.narration small {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.guess button {
+  min-width: 38px;
+  min-height: 35px;
+}
+.guess button:disabled {
+  opacity: 1;
+}
+.replay .runbar {
+  flex-wrap: wrap;
+}
+.replay .btn {
+  min-height: 41px;
+}
+.replay .primary {
+  width: 148px;
+}
+.replay .primary svg {
+  fill: none;
+}
+.replay .section {
+  margin-top: 24px;
+}
+.findings {
+  padding-top: 28px;
+  outline: 0;
+}
+.pair {
+  margin: 18px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.pair h3 {
+  margin: 4px 0 10px;
+}
+.pair p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.entry {
+  font: 13px/1.6 var(--mono);
+  padding: 6px 0;
+}
+.replay details {
+  margin-bottom: 20px;
+}
+.replay details .code {
+  margin: 0 0 14px;
+}
+@media (max-width: 680px) {
+  .replay .runbar,
+  .guess {
+    justify-content: space-between;
+  }
+  .replay .runbar {
+    gap: 12px;
+  }
+  .guess,
+  .replay .runbar .actions {
+    width: 100%;
+  }
+  .replay .runbar .actions {
+    gap: 8px;
+  }
+  .replay .primary {
+    flex: 1;
+  }
+  .replay .runbar .btn {
+    width: 35%;
+  }
+  .selectors {
+    padding: 12px;
+    gap: 8px;
+  }
+  .selectors label {
+    font-size: 12px;
+  }
+  .selectors select {
+    font-size: 13px;
+    padding: 7px 3px;
+    min-height: 42px;
+  }
+  .lanes {
+    margin-top: 10px;
+  }
+  .lanes b {
+    font-size: 14px;
+  }
+  .narration {
+    min-height: 88px;
+    padding: 9px 12px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .replay .entry {
+    font-size: 12px;
+    gap: 10px;
+  }
+}
+@media (max-width: 460px) {
+  .selectors {
+    grid-template-columns: 1fr;
+  }
+  .selectors label {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    line-height: 1.2;
+  }
+  .selectors select {
+    margin: 0;
+  }
+  .replay .topline {
+    flex-wrap: wrap;
+  }
+  .replay .topline .btn {
+    min-height: 36px;
+  }
+  .guess {
+    gap: 5px;
+  }
+  .guess button {
+    min-width: 33px;
+  }
+}

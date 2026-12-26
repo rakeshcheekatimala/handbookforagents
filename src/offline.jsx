@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { useState, useEffect } from 'react'
 import { fromHash, toHash, parsePage } from './navigation'
+import Replay from './Replay'
 import { Handbook } from './Handbook'
 function Offline() {
   const [path, setPath] = useState(() => fromHash(location.hash))
@@ -17,6 +18,7 @@ function Offline() {
   return (
     <Handbook
       offline
+      Replay={Replay}
       path={path}
       navigate={(next) => {
         location.hash = toHash(next)

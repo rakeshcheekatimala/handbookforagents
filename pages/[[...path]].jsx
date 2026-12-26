@@ -1,8 +1,11 @@
+import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
 import { Handbook } from '../src/Handbook'
-import { pagePaths, parsePage, fromHash } from '../src/navigation'
+import { pagePaths, parsePage, fromHash, casePath } from '../src/navigation'
+
+const Replay = dynamic(() => import('../src/Replay'))
 
 export function getStaticPaths() {
   return {
@@ -15,7 +18,8 @@ export function getStaticProps({ params }) {
 }
 export default function Page({ path }) {
   const router = useRouter()
-  const page = parsePage(path)
+  const active = path === 'experiments' && router.isReady ? casePath(router.query.case) : path
+  const page = parsePage(active)
   useEffect(() => {
     function legacy() {
       const target = fromHash(location.hash)
@@ -33,7 +37,7 @@ export default function Page({ path }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {path === 'saved' || path === 'learn/handoff' ? <meta name="robots" content="noindex" /> : null}
       </Head>
-      <Handbook path={path} navigate={(target) => router.push('/' + target)} />
+      <Handbook Replay={Replay} path={active} navigate={(target) => router.push('/' + target)} />
     </>
   )
 }
