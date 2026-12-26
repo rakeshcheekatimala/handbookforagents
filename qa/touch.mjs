@@ -1,3 +1,4 @@
+import { ready } from './ready.mjs'
 import { chromium, webkit } from 'playwright'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -22,7 +23,7 @@ async function touch(engine) {
   let runs = 0
   try {
     await page.goto(url)
-    await page.waitForSelector('[data-ready=true]')
+    await ready(page)
     const ids = await page
       .locator('aside .pathlink')
       .evaluateAll((links) => links.map((a) => a.getAttribute('href')))

@@ -1,3 +1,4 @@
+import { ready } from './ready.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -71,7 +72,7 @@ async function check(engine) {
       }),
     )
     await page.goto(link('learn/verify'))
-    await page.waitForSelector('[data-ready=true]')
+    await ready(page)
     await page.click(q('bookmark'))
     await page.click(q('comment'))
     await page.fill('textarea', 'PRIVATE-NOTE-TEST')
@@ -153,7 +154,7 @@ async function check(engine) {
     }
     await page.reload()
     await page.waitForSelector('[data-case=separate]')
-    await page.waitForSelector('[data-ready=true]')
+    await ready(page)
     await page.click('.replay a[href$="apply/verify"]')
     await page.waitForURL(link('apply/verify'))
     await page.waitForSelector('[data-act=bookmark][aria-pressed=true]')
@@ -181,7 +182,7 @@ async function check(engine) {
       mobile.setDefaultTimeout(8000)
       watch(mobile)
       await mobile.goto(route('overlap'))
-      await mobile.waitForSelector('[data-ready=true]')
+      await ready(mobile)
       await mobile.tap('[data-guess="2"]')
       const y = await mobile.locator(q('next')).evaluate((el) => el.offsetTop)
       for (let i = 0; i < 6; i++) {

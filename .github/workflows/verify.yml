@@ -21,5 +21,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run verify
+      # Firefox requires a home directory owned by the container user.
+      - run: HOME=/root npm run verify
       - run: git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- index.html

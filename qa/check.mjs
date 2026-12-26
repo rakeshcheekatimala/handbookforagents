@@ -1,3 +1,4 @@
+import { ready } from './ready.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -156,7 +157,7 @@ async function check(engine) {
   }
   try {
     await p.goto(url)
-    await p.waitForSelector('[data-ready=true]')
+    await ready(p)
     await p.waitForSelector('#run')
     if (full) await scan(p, 'home', report)
     for (const [id, a, b, k, comparison] of paths) {
@@ -227,7 +228,7 @@ async function check(engine) {
     await click(act('storeNote'))
     await click(act('theme'))
     await p.reload()
-    await p.waitForSelector('[data-ready=true]')
+    await ready(p)
     await p.waitForSelector('#run')
     assert.equal(await p.getAttribute('html', 'data-theme'), 'dark')
     assert.equal(await p.innerText('.pathhead span:last-child'), '10/10')
@@ -388,7 +389,9 @@ async function check(engine) {
 }
 try {
   fixtures()
-  const results = await Promise.allSettled([chromium, firefox, webkit].map(check))
+  // Let WebKit initialise its renderer without two competing cold starts.
+  await check(webkit)
+  const results = await Promise.allSettled([chromium, firefox].map(check))
   for (const result of results) if (result.status === 'rejected') console.error(result.reason)
   assert(
     results.every((r) => r.status === 'fulfilled'),
