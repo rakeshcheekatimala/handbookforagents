@@ -1530,3 +1530,9 @@ dialog p {
     min-width: 36px;
   }
 }
+.cause {
+  margin-top: 18px;
+}
+.cause h3 {
+  margin-bottom: 6px;
+}

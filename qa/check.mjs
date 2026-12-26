@@ -5,10 +5,13 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { pathToFileURL } from 'node:url'
 import { chromium, firefox, webkit } from 'playwright'
-import vm from 'node:vm'
+import { lessons, sources } from '../src/lessons.js'
+import { labs, experiments } from '../src/labs.js'
+import { topics } from '../src/guide.js'
 
 const candidate = readFileSync('index.html')
-const url = pathToFileURL(process.cwd() + '/index.html').href
+const origin = process.env.HANDBOOK_URL
+const url = origin || pathToFileURL(process.cwd() + '/index.html').href
 const stats = {
   sha256: createHash('sha256').update(candidate).digest('hex'),
   bytes: candidate.length,
@@ -19,12 +22,6 @@ const stats = {
 mkdirSync('qa/artifacts', { recursive: true })
 execFileSync(process.execPath, ['build.mjs', '--check'])
 function fixtures() {
-  const input = ['lessons', 'guide', 'diagrams', 'labs']
-    .map((f) => readFileSync('src/' + f + '.js', 'utf8'))
-    .join('\n')
-  const { topics, lessons, labs, experiments, sources } = vm.runInNewContext(
-    input + ';({topics,lessons,labs,experiments,sources})',
-  )
   assert.equal(lessons.length, 10)
   assert.equal(topics.length, 47)
   assert.equal(new Set(lessons.map((l) => l.id)).size, 10)
@@ -124,10 +121,23 @@ async function check(engine) {
   p.on('pageerror', (e) => report.errors.push(e.message))
   p.on('requestfailed', (r) => report.errors.push(r.url() + ' ' + r.failure()?.errorText))
   p.on('request', (r) => {
-    if (r.url().startsWith('http')) report.errors.push('Unexpected network ' + r.url())
+    if (r.url().startsWith('http') && new URL(r.url()).origin !== origin)
+      report.errors.push('Unexpected network ' + r.url())
   })
-  const click = (q) => p.locator(q).first().click()
+  const click = (q) =>
+    p
+      .locator(origin ? q.replace('"#', '"/') : q)
+      .first()
+      .click()
+  p.on('console', (m) => {
+    if (m.type() === 'error') report.errors.push(m.text().slice(0, 180))
+  })
   const go = async (hash) => {
+    if (origin) {
+      await click('aside a[href="#' + hash + '"]')
+      await p.waitForURL(origin + '/' + hash)
+      return
+    }
     await p.evaluate((h) => {
       location.hash = h
     }, hash)
@@ -146,13 +156,14 @@ async function check(engine) {
   }
   try {
     await p.goto(url)
+    await p.waitForSelector('[data-ready=true]')
     await p.waitForSelector('#run')
     if (full) await scan(p, 'home', report)
     for (const [id, a, b, k, comparison] of paths) {
       await click('aside a[href="#learn/' + id + '"]')
       await p.waitForFunction(
-        (id) => document.querySelector('a[aria-current="step"]')?.hash === '#learn/' + id,
-        id,
+        (path) => document.querySelector('a[aria-current="step"]')?.getAttribute('href') === path,
+        (origin ? '/' : '#') + 'learn/' + id,
       )
       await click('#run')
       await click(act('diagnose', 1 - a))
@@ -172,6 +183,11 @@ async function check(engine) {
       await click(act('lens', 2))
       assert.equal(await p.getAttribute(act('lens', 2), 'aria-pressed'), 'true')
       await click('#insight summary')
+      const causeKey = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0][report.lessons]
+      await click(act('cause', 1 - causeKey))
+      await p.waitForSelector('.cause .bad')
+      await click(act('cause', causeKey))
+      await p.waitForSelector('.cause .response.yes')
       await click('#support summary')
       assert.equal(await p.locator('#insight li').count(), 5)
       assert((await p.locator('#support a[target="_blank"]').count()) > 0)
@@ -211,6 +227,7 @@ async function check(engine) {
     await click(act('storeNote'))
     await click(act('theme'))
     await p.reload()
+    await p.waitForSelector('[data-ready=true]')
     await p.waitForSelector('#run')
     assert.equal(await p.getAttribute('html', 'data-theme'), 'dark')
     assert.equal(await p.innerText('.pathhead span:last-child'), '10/10')
@@ -316,7 +333,18 @@ async function check(engine) {
       await p.emulateMedia({ media: 'screen' })
     }
     await click('aside ' + act('today'))
-    await p.waitForFunction(() => document.querySelector('h1').textContent === today().name)
+    await p.waitForFunction(
+      (names) => {
+        const d = new Date()
+        return (
+          document.querySelector('h1').textContent ===
+          names[
+            Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) % names.length
+          ]
+        )
+      },
+      lessons.map((l) => l.name),
+    )
     await p.setViewportSize({ width: 320, height: 650 })
     await click(act('menu'))
     await click('.mobileNav a[href="#notes"]')
@@ -371,5 +399,8 @@ try {
   assert(candidate.equals(readFileSync('index.html')))
   console.log('PASS', stats.sha256, stats.fixtureCombinations, 'simulator configurations')
 } finally {
-  writeFileSync('qa/artifacts/check.json', JSON.stringify(stats, null, 2))
+  writeFileSync(
+    origin ? 'qa/artifacts/site-check.json' : 'qa/artifacts/check.json',
+    JSON.stringify(stats, null, 2),
+  )
 }

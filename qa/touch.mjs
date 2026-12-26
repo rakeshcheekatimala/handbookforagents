@@ -4,7 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
-const url = pathToFileURL('index.html').href
+const origin = process.env.HANDBOOK_URL
+const url = origin || pathToFileURL('index.html').href
 const hash = () => createHash('sha256').update(readFileSync('index.html')).digest('hex')
 const report = { sha256: hash(), engines: {} }
 async function touch(engine) {
@@ -21,13 +22,16 @@ async function touch(engine) {
   let runs = 0
   try {
     await page.goto(url)
-    const ids = await page.locator('aside .pathlink').evaluateAll((links) => links.map((a) => a.hash))
+    await page.waitForSelector('[data-ready=true]')
+    const ids = await page
+      .locator('aside .pathlink')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href')))
     assert.equal(ids.length, 10)
     for (const id of ids) {
       await page.tap('[data-act=menu]')
       await page.tap('#mobilepath a[href="' + id + '"]')
       await page.waitForFunction(
-        (id) => document.querySelector('.mode a[aria-current]')?.hash === id,
+        (id) => document.querySelector('.mode a[aria-current]')?.getAttribute('href') === id,
         id,
       )
       const options = await page
@@ -66,4 +70,7 @@ async function touch(engine) {
 await Promise.all([touch(chromium), touch(webkit)])
 assert.equal(report.sha256, hash())
 mkdirSync('qa/artifacts', { recursive: true })
-writeFileSync('qa/artifacts/touch.json', JSON.stringify(report, null, 2))
+writeFileSync(
+  origin ? 'qa/artifacts/site-touch.json' : 'qa/artifacts/touch.json',
+  JSON.stringify(report, null, 2),
+)

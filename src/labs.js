@@ -1,3 +1,12 @@
+import {
+  greeting,
+  loopDiagram,
+  paymentDiagram,
+  roleDiagram,
+  chain,
+  split,
+  schematic,
+} from './diagrams.js'
 // Deterministic, isolated fixtures. A run returns a trace and diagnostic
 // question. Transfer uses a different dataset from the practice run.
 const labs = {
@@ -45,7 +54,7 @@ const labs = {
       ['limit', 'Budget', '2', '3', '5'],
       ['guard', 'Early stop', 'Off', 'On'],
     ],
-    draw: loopDiagram,
+    draw: (s) => loopDiagram(s, s.ran ? labs.loops.run(s)[0] : ''),
     run: (s) => {
       const log = []
       let reason = 'Budget reached'
@@ -386,3 +395,4 @@ const experiments = {
     { sample: 'Matched', metric: 'Verified fixes' },
   ],
 }
+export { labs, experiments }

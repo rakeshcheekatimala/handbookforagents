@@ -340,3 +340,4 @@ const notes = [
     'Worked example · Flightdesk',
   ],
 ]
+export { topics, chapters, notes }

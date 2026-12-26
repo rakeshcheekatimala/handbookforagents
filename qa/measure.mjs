@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
+const origin = process.env.HANDBOOK_URL
 const name = process.argv[2] || 'index.html'
 const bytes = readFileSync(name)
 const stats = {
@@ -21,7 +22,7 @@ try {
       const page = await browser.newPage({ viewport: { width, height: 844 } })
       const network = []
       page.on('request', (req) => {
-        if (/^https?:/.test(req.url())) network.push(req.url())
+        if (/^https?:/.test(req.url()) && new URL(req.url()).origin !== origin) network.push(req.url())
       })
       await page.addInitScript(() => {
         window.metrics = { lcp: null, cls: 0, blocking: [], events: [] }
@@ -36,7 +37,8 @@ try {
           }).observe({ type, buffered: true, durationThreshold: 16 })
         }
       })
-      await page.goto(pathToFileURL(name).href)
+      await page.goto(origin || pathToFileURL(name).href)
+      if (origin) await page.waitForSelector('[data-ready=true]')
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(450)
       await page.evaluate(() => {
@@ -66,7 +68,13 @@ try {
       await page.locator('#run,#play').first().click()
       await page.waitForFunction(() => window.metrics.longestFrameGap > 0)
       await page.waitForSelector('#diagnosis,#first')
-      const result = await page.evaluate(() => window.metrics)
+      const result = await page.evaluate(() => ({
+        ...window.metrics,
+        transferred: performance
+          .getEntriesByType('navigation')
+          .concat(performance.getEntriesByType('resource'))
+          .reduce((a, b) => a + b.transferSize, 0),
+      }))
       stats.runs.push({ width, run, ...result, requests: network.length })
       assert.equal(network.length, 0)
       await page.close()
@@ -77,7 +85,9 @@ try {
 }
 mkdirSync('qa/artifacts', { recursive: true })
 writeFileSync(
-  'qa/artifacts/' + (name === 'index.html' ? 'performance' : 'baseline') + '.json',
+  'qa/artifacts/' +
+    (origin ? 'site-performance' : name === 'index.html' ? 'performance' : 'baseline') +
+    '.json',
   JSON.stringify(stats, null, 2),
 )
 console.log(stats)

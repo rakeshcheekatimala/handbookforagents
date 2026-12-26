@@ -1,40 +1,54 @@
-# Pre-push verification
+# Next.js pre-push checks
 
-**Local candidate passed** on 26 December 2026. The deliverable is the static index.html file.
+**Local production candidate passed** on 26 December 2026. Vercel has not been deployed or tested.
 
-```
-SHA-256  26d1fdbb8a85a6fa0cc50f05bb8337ba9989c99727822b073b47d3abfbe4ac7f
-Size     207,720 bytes · 90,087 bytes with gzip
-```
+| Candidate | Value |
+| --- | --- |
+| Base revision | 83e2593, plus local changes |
+| Runtime | Node 24.21.0, Next.js 16.5.3, React 19.3.1 |
+| Local production build ID | mrPw20mLvEP48iPxwie1V |
+| Standalone SHA-256 | e1da1cc1de730b0355aa43e5b7fc058493ea1b979b6a628b370f28f3b9f1c6e7 |
+| Standalone size | 419,862 bytes, 157,895 bytes with gzip |
 
-## Checks performed
+## Coverage
 
-- Clean install in a separate temporary directory with npm ci --ignore-scripts and node build.mjs --check reproduced the same bytes. npm audit reported zero known vulnerabilities. Prettier and Node syntax checks passed.
-- npm test checked the 47 reference entries, ten exercises, all 65 simulator configurations, internal source mappings and a set of independent scenario assertions. The browser suite completed all ten practices in Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2. No test cases were skipped or retried on the final run.
-- Exercises included a wrong answer, a successful diagnosis, comparison with another configuration, transfer, correction, a private draft, Apply mode, returning to Learn and reset. Other checks included keyboard search and Escape, bookmarks, notes with HTML-like input, removal, persistence, denied storage, reduced motion, navigating during playback, clipboard fallback, print rendering and 51 downloads across the three engines. Each exported offline file matched the candidate byte for byte.
-- Checked horizontal overflow in Chromium at 11 widths from 320 to 1920 CSS pixels across ten exercises. Reviewed the desktop and compact layouts visually. Axe reported no violations in 17 Chromium states. These automated scans cover only a subset of accessibility requirements.
-- node qa/touch.mjs tapped through all 65 configurations in each of Chromium and WebKit at 390 × 844 using mobile touch emulation. Each configuration showed a matching run log and two diagnosis choices without horizontal overflow. No browser errors occurred.
-- Initial checks exposed low contrast on inactive route controls, ambiguous Escape behavior, an inaccessible mobile shortcut and unreliable same-file downloads. The corrected build passed the complete suite.
+The production build ran with npm run build. A second clean copy with no generated assets passed npm ci, node build.mjs --check and npm run build. The audit reported zero known vulnerabilities.
 
-## Performance observations
+The npm run test:site command served the production build on loopback. It confirmed all 71 page responses contained prerendered content and the build ID. Three unknown routes returned 404. Refresh, resume and legacy practice and reference hash links passed.
 
-Recorded with node qa/measure.mjs on local files, three fresh Chromium pages per width, default motion, during the first handoff. These observations include the simulated message animation and result transition. The original prototype was measured separately under the same conditions. There was no pre-existing performance budget.
+The Next.js site and the standalone edition each passed the following checks. The standalone suite used npm test and node qa/touch.mjs in the clean copy.
 
-| Metric | 1376 × 844 | 390 × 844 |
+| Check per edition | Result |
+| --- | --- |
+| Chromium 161.0.8219.4, Firefox 162.0.1, WebKit 27.2 | All ten practices on each engine |
+| Numeric and scenario fixtures | 65 simulator configurations |
+| Touch emulation at 390 × 844 | 65 configurations each in Chromium and WebKit |
+| Overflow probes in Chromium | Ten lessons at 11 widths from 320 to 1920 CSS pixels |
+| Automated axe scans | 17 Chromium states, zero reported violations |
+| Downloads | 51 across the three engines, including byte-identical offline exports |
+
+Browser checks covered incorrect answers, retries, comparison cases, alternative causes in Five Whys, independent transfer, private drafts, Learn and Apply navigation, source references, search, history, bookmarks, notes, ratings, theme persistence, blocked storage, copy fallback, prompt and skill files, font export, print layout, reset and interrupted animation. No skipped runs or test retries on the final candidate.
+
+A Chromium screenshot comparison of the initial viewport against revision 83e2593 found zero changed pixels at 390 × 844 and 105 changed pixels out of 1,161,344 at 1376 × 844. This compares the opening practice at rest.
+
+## Performance sample
+
+Three fresh Chromium pages per width used the production server on the same machine with motion enabled. The sample covers startup and the first greeting, including the transition into the result.
+
+| Observation | 1376 × 844 | 390 × 844 |
 | --- | --- | --- |
-| Largest contentful paint, median and range | 32 ms (32–32) | 28 ms (24–32) |
-| Original prototype LCP | 24 ms (24–24) | 20 ms (20–24) |
-| Original cumulative layout shift | 0.023 | 0.096 |
-| Final cumulative layout shift | 0 | 0 |
-| 95th percentile frame gap across individual runs | 17.4–17.6 ms | 17.5–17.6 ms |
-| Longest observed interval between frames | 30.3 ms | 30.0 ms |
+| Largest contentful paint, median and range | 36 ms (36–40) | 32 ms (32–36) |
+| Maximum cumulative layout shift | 0.000825 | 0.000034 |
+| 95th percentile frame interval across runs | 17.5–17.6 ms | 17.6 ms |
+| Longest interval observed | 17.7 ms | 30.2 ms |
 | Long tasks of at least 50 ms | 0 | 0 |
-| External HTTP requests during the experiment | 0 | 0 |
+| Third-party HTTP requests | 0 | 0 |
+| Initial transfer reported by browser | 214,296 bytes | 214,296 bytes |
 
-The bundled fonts, diagrams and curriculum make the file larger than the original 18,413-byte demo. Updating the handoff in place reduced the worst observed interval from 46.7 ms on an intermediate build to 30.3 ms on the final build. Occasional intervals exceeded one 60 Hz frame. A local measurement cannot guarantee frame pacing or load times on other devices.
+The shared React runtime increased the portable file size from 207,720 bytes. The website does not load that portable copy during ordinary navigation. Local timings cannot predict deployment latency or every device's frame pacing. Some intervals exceeded a single 60 Hz frame.
 
 ## Limits
 
-The tests used desktop browser engines and emulated phone sizes. No physical phones, screen-reader sessions, hosted origin, field INP data, live external agents, payment services or human learning-transfer trials were included. The normal clipboard path used a test double to avoid overwriting the system clipboard. The fallback used the browser selection and copy event. Source keys were checked locally, without testing availability of third-party sites. The embedded T3 asset preview denies local storage. In that environment bookmarks, votes and notes remain available until reload only.
+No physical phones, manual screen-reader sessions, live external agents, payments, human learning trials, hosted Vercel environment or field INP data were tested. The normal clipboard path used a test double and the fallback used a browser selection and copy event. Source keys were checked locally. Availability of external sites was outside the release checks. Browser-local data stays separate across origins.
 
-The workspace has no Git metadata. Nothing was pushed, deployed or published. The SHA-256 above identifies the tested artifact. See README.md for commands to reproduce the checks and qa/artifacts for local raw reports.
+The workspace contains the uncommitted implementation. Local reports are under qa/artifacts. See README.md for reproduction commands.

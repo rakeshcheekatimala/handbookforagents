@@ -99,8 +99,8 @@ function split(a, items, c, active = -1) {
   )
 }
 
-function loopDiagram(s) {
-  const end = s.ran ? (labs.loops.run(s)[0].startsWith('Passed') ? 'Passed' : 'Stop') : 'Evaluate'
+function loopDiagram(s, result) {
+  const end = s.ran ? (result.startsWith('Passed') ? 'Passed' : 'Stop') : 'Evaluate'
   const chart = chain('Observe', 'Run test', end, s.ran ? 2 : 0)
   return chart.replace(
     '</svg>',
@@ -167,3 +167,4 @@ function roleDiagram(s) {
     'Booking roles · ' + labels.join(', ') + '. Selected destination via ' + s.target,
   )
 }
+export { greeting, loopDiagram, paymentDiagram, roleDiagram, chain, split, schematic }
