@@ -13,7 +13,8 @@
     "regrade": "node scripts/regrade.mjs",
     "pilot": "node scripts/pilot/run.mjs",
     "ledger": "node scripts/ledger.mjs",
-    "verify": "node build.mjs --check && npm run test:model && npm run build && npm test && node qa/touch.mjs && node qa/replay.mjs && npm run test:site"
+    "verify": "node build.mjs --check && npm run test:model && npm run build && npm test && node qa/touch.mjs && node qa/replay.mjs && node qa/journal.mjs && npm run test:site",
+    "til": "node scripts/journal.mjs new"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "6.0.0",

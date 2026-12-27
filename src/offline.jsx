@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { useState, useEffect } from 'react'
 import { fromHash, toHash, parsePage } from './navigation'
+import recent from './generated/recent.json'
 import Replay from './Replay'
 import { Handbook } from './Handbook'
 function Offline() {
@@ -17,6 +18,7 @@ function Offline() {
   }, [path])
   return (
     <Handbook
+      journal={recent}
       offline
       Replay={Replay}
       path={path}

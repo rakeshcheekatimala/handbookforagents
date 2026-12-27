@@ -12,6 +12,7 @@ export const pagePaths = [
   'guide',
   'saved',
   'notes',
+  'til',
   'experiments',
   ...lessons.flatMap((l) => ['learn/' + l.id, 'apply/' + l.id]),
   ...topics.map((t) => 'guide/' + slug(t)),
@@ -34,7 +35,12 @@ export function parsePage(path) {
   const [section, key] = path.split('/')
   const topic = section === 'guide' ? topics.find((t) => slug(t) === key) : null
   const lesson = ['learn', 'apply'].includes(section) ? findLesson(key) : null
-  const pageTitle = { guide: topic?.name || 'Reference', saved: 'Saved', notes: 'Field notes' }[section]
+  const pageTitle = {
+    til: 'Today I Learned',
+    guide: topic?.name || 'Reference',
+    saved: 'Saved',
+    notes: 'Field notes',
+  }[section]
   return {
     section: section || 'learn',
     key,
@@ -54,6 +60,7 @@ export function fromHash(hash) {
     const t = topics[Number(raw.split('/')[1])]
     if (t) return 'guide/' + slug(t)
   }
+  if (/^til\/[a-z0-9-]+$/.test(raw)) return raw
   return pagePaths.includes(raw) ? raw : ''
 }
 export function toHash(path) {

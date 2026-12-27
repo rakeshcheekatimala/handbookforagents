@@ -30,6 +30,8 @@ Apply mode offers the task, limits, a verification procedure, when to simplify, 
 
 ## Decision log
 
+See the [running design decisions](docs/design-decisions.md) for alternatives, tradeoffs and questions to test with readers.
+
 - 2026-12-26 · Keep a two-column desktop with visible levels and a small Learn/Apply switch. Mobile uses a menu and the same direct links. Revisit after testing wayfinding with first-time readers.
 - 2026-12-26 · A self-report checklist accepted an instruction that contradicted the read-only request. Require a separate observable task before awarding practice progress.
 - 2026-12-26 · Reuse a fictional airline domain with independent examples. No prior lesson or shared simulation state is required.

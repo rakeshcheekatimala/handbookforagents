@@ -36,6 +36,7 @@ const fonts = `@font-face{font-family:Geist;src:url(data:font/woff2;base64,${fon
 `
 const licenses = '/* Third-party notices\n' + notices.replaceAll('*/', '* /') + '\n*/'
 mkdirSync('src/generated', { recursive: true })
+await import('./scripts/journal.mjs')
 writeFileSync('src/generated/icons.json', JSON.stringify(icons))
 writeFileSync('src/generated/base.css', fonts + tokens)
 writeFileSync('public/handbook-fonts.css', fonts + licenses)

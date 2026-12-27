@@ -39,7 +39,7 @@ try {
     })
   })
   const id = readFileSync('.next/BUILD_ID', 'utf8')
-  assert.equal(new Set(pagePaths).size, 72)
+  assert.equal(new Set(pagePaths).size, 73)
   assert(pagePaths.includes('experiments'))
   for (const path of pagePaths) {
     const res = await fetch(origin + '/' + path)
@@ -57,6 +57,12 @@ try {
   try {
     const p = await browser.newPage()
     p.setDefaultTimeout(5000)
+    await p.goto(origin + '/til')
+    await p.locator('.daylink[href="/til/2026-12-26-design-decisions"]').click()
+    await p.locator('.journal summary').click()
+    assert.equal(await p.locator('details .choice:visible').count(), 26)
+    await p.reload()
+    await p.locator('.journal li').first().waitFor()
     await p.goto(origin + '/#learn/loops')
     await p.waitForURL(origin + '/learn/loops')
     await p.waitForSelector('[data-ready=true]')
@@ -75,7 +81,7 @@ try {
   } finally {
     await browser.close()
   }
-  console.log('Verified 72 prerendered pages, 3 unknown paths, legacy links, refresh and resume.')
+  console.log('Verified 73 prerendered pages, 3 unknown paths, legacy links, refresh and resume.')
   mkdirSync('qa/artifacts', { recursive: true })
   for (const name of ['check', 'touch', 'replay', 'measure']) await run(name)
   assert.equal(id, readFileSync('.next/BUILD_ID', 'utf8'))

@@ -1758,3 +1758,96 @@ dialog p {
     min-width: 33px;
   }
 }
+.daylink {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 4px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.daylink svg {
+  margin-left: auto;
+  flex: none;
+}
+.daylink:hover,
+.journal a,
+.journal summary,
+.daylink time {
+  color: var(--accent);
+}
+.journal {
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+.journal time {
+  display: block;
+  margin: 28px 0 8px;
+  color: var(--muted);
+}
+.journal time,
+.daylink time {
+  font: 14px var(--mono);
+}
+.journal h2 {
+  margin: 28px 0 12px;
+}
+.journal blockquote {
+  margin: 0;
+  border-left: 3px solid var(--accent);
+  padding-left: 18px;
+  color: var(--muted);
+}
+.journal section {
+  margin: 24px 0;
+  background: var(--board);
+  padding: 18px 22px;
+  border-radius: var(--rad);
+}
+.journal section h2,
+.journal ul {
+  margin: 0;
+}
+.journal ul {
+  padding-left: 20px;
+}
+.journal li {
+  margin-top: 8px;
+}
+.choice,
+.journal summary {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.choice p {
+  margin: 5px 0;
+}
+.choice span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.journal summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (min-width: 861px) and (max-width: 1300px) {
+  .topnav a svg {
+    display: none;
+  }
+  .topnav {
+    gap: 12px;
+  }
+  .bar {
+    gap: 14px;
+  }
+}
+.mobileNav {
+  margin-bottom: 12px;
+}
+#mobilepath .group {
+  margin-bottom: 8px;
+  margin-top: 8px;
+}
+#mobilepath .pathlink {
+  padding-block: 7px;
+}

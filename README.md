@@ -74,3 +74,9 @@ The simulations use synthetic data. No live Graphify process, repository scan, d
 - src/Replay.jsx renders the event trace. src/replay/ contains the case schedules, provider and independent ledger checker. scripts/ holds the CLI and local pilot.
 - build.mjs generates shared assets and bundles the portable entry in src/offline.jsx. Third-party notices are embedded in the portable file and available at /third-party.txt.
 - DESIGN.md maps the 15 planning sections to working features and documents the editorial process.
+
+## Today I Learned
+
+Open /til or #til offline. Create a draft with `npm run til -- 2026-12-27 short-title`. Edit the new file in content/til and run `npm run offline` before verification. Keep the headings in order, write a single quoted prompt, plain paragraphs and exactly three single-line bullets. Remove private information before publishing. An optional final Markdown table uses Choice, Alternative and Why columns. The inaugural entry also draws on [the decision log](docs/design-decisions.md).
+
+For a diagram, add a self-contained SVG beside the entry with the same filename stem. Explain it in the surrounding text. The build embeds the diagram in that entry. Static pages carry just their own entry or the archive metadata. The standalone edition includes the newest consecutive entries within an 11,500-byte JSON allowance and links to the full online archive.

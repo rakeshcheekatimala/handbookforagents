@@ -5,6 +5,7 @@ import { parsePage, findLesson, slug } from './navigation'
 import { Icon, IconButton, Link, Desk, useDesk, toggle } from './ui'
 import { asset, copy, download, sheet, skill } from './downloads'
 import { Practice } from './Practice'
+import Journal from './Journal'
 import { Reference, FieldNotes, Saved } from './Library'
 
 const storeKey = 'handbook.v1'
@@ -29,7 +30,7 @@ function today() {
     Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) % lessons.length
   ]
 }
-export function Handbook({ path, navigate, Replay, offline = false }) {
+export function Handbook({ path, navigate, Replay, journal, offline = false }) {
   const [prefs, setPrefs] = useState(blank)
   const [ready, setReady] = useState(false)
   const [canStore, setStore] = useState(true)
@@ -182,6 +183,8 @@ export function Handbook({ path, navigate, Replay, offline = false }) {
             <Replay key={page.key} />
           ) : page.section === 'guide' ? (
             <Reference key={path} />
+          ) : page.section === 'til' ? (
+            <Journal data={journal} />
           ) : page.section === 'notes' ? (
             <FieldNotes />
           ) : (
@@ -204,6 +207,7 @@ function Nav({ mobile }) {
         [mode + '/' + lesson.id, 'book-open', 'Practice'],
         ['guide', 'library', 'Reference'],
         ['notes', 'notebook-pen', 'Field notes'],
+        ['til', 'lightbulb', 'Today I Learned'],
         ['saved', 'bookmark', 'Saved'],
       ].map(([target, i, name], index) => (
         <Link
